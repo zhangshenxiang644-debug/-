@@ -96,17 +96,41 @@ void insertionsort(int arr[],int n){
 }
 //快速排序
 //选一个“基准值”，把小于它的放左边，大于它的放右边，然后递归处理左右两边
-void quickSort(int arr[], int left, int right) {
-    if (left >= right) return;
-    int pivot = arr[left];
-    int i = left, j = right;
-    while (i < j) {
-        while (i < j && arr[j] >= pivot) j--;
-        arr[i] = arr[j];
-        while (i < j && arr[i] <= pivot) i++;
-        arr[j] = arr[i];
+#include <stdio.h>
+
+void swap(int *a, int *b) {
+    int t = *a;
+    *a = *b;
+    *b = t;
+}
+
+void quickSort(int arr[], int low, int high) {
+    if (low < high) {
+        int pivot = arr[high];  // 选择最后一个元素作为基准
+        int i = low - 1;        // i 是小于基准的元素的最后一个索引
+
+        for (int j = low; j < high; j++) {
+            if (arr[j] < pivot) {
+                i++;
+                swap(&arr[i], &arr[j]);
+            }
+        }
+
+        swap(&arr[i + 1], &arr[high]);  // 将基准元素放到正确的位置
+        int pi = i + 1;  // 基准元素的索引
+
+        quickSort(arr, low, pi - 1);
+        quickSort(arr, pi + 1, high);
     }
-    arr[i] = pivot;
-    quickSort(arr, left, i - 1);
-    quickSort(arr, i + 1, right);
+}
+
+int main() {
+    int arr[] = {10, 7, 8, 9, 1, 5};
+    int n = sizeof(arr) / sizeof(arr[0]);
+    quickSort(arr, 0, n - 1);
+    for (int i = 0; i < n; i++) {
+        printf("%d ", arr[i]);
+    }
+    return 0;
+}
 }
