@@ -1,0 +1,31 @@
+知识点,说明,常用形式,示例代码,注意事项
+np.array(),创建 NumPy 数组,"np.array([1,2,3])","a = np.array([[1, 2], [3, 4]])",可以传入嵌套列表表示多维数组
+ndarray.shape,查看数组形状,a.shape,"a = np.array([[1,2],[3,4]])
+a.shape",返回的是一个元组，表示各维度大小
+ndarray.dtype,查看数组元素的数据类型,a.dtype,"a = np.array([1.0, 2.0])
+a.dtype",数组中所有元素必须是相同类型
+ndarray.ndim,返回数组的维度数量,a.ndim,"a = np.array([[1,2],[3,4]])
+a.ndim",常用于判断是一维、二维还是更高维数组
+np.arange(),生成连续整数序列的数组,"np.arange(0, 10, 2)",np.arange(5),等同于 Python 的 range，但返回数组
+"np.zeros(), np.ones()",生成全 0 或全 1 的数组,"np.zeros((2,3)) / np.ones((3,))","np.ones((2,2), dtype=int)",必须传入元组表示形状
+np.reshape(),改变数组形状,a.reshape(new_shape),"np.arange(6).reshape((2,3))",改变形状时元素总数必须一致
+np.ravel() / flatten(),将多维数组展平成一维,a.ravel() / a.flatten(),"a = np.array([[1,2],[3,4]])
+a.ravel()",ravel返回视图，flatten返回拷贝
+数组索引与切片,使用索引访问元素、切片选取子数组,"a[1, 2] / a[:, 1]","a = np.array([[1,2,3],[4,5,6]])
+a[:,1]",冒号可用于选取行或列；和列表类似
+数组广播,不同形状的数组可以自动对齐进行运算,a + b,"a = np.array([[1],[2]]); b = np.array([3,4])
+a + b",核心规则：维度从后往前对齐；1会扩展
+np.random.seed(),设置随机种子，确保随机结果可复现,np.random.seed(42),"np.random.seed(42)
+print(np.random.rand(3))",设置后影响所有后续随机函数输出；调试或教学时非常有用
+np.random.rand(),"生成[0,1)之间的均匀分布随机数（连续型）","np.random.rand(2,3)","np.random.rand(2,3)",参数为维度，不是元组；生成浮点数
+np.random.randint(),生成指定范围内的整数（离散型均匀分布）,"np.random.randint(0, 10, size=(2,3))","np.random.randint(1, 100, (3,4))",high是不包含的；生成结果是整数
+np.random.uniform(),生成指定区间的连续均匀分布随机数,"np.random.uniform(low=1, high=5, size=(2,3))","np.random.uniform(0, 1, (4,))",生成的是浮点数；包括low但不包括high
+np.random.normal(),生成正态分布数据,"np.random.normal(loc=0, scale=1, size=(3,3))","np.random.normal(10, 2, (2,5))",loc=均值，scale=标准差；结果为浮点数
+np.random.randn(),标准正态分布（均值0，标准差1）,"np.random.randn(2,3)",np.random.randn(1000),"功能类似 normal(0,1)；参数写法不同：直接传形状"
+np.random.choice(),从数组中按概率或等概率抽样,"np.random.choice(a, size, replace, p)","np.random.choice([1,2,3], size=2, replace=False)",默认放回（replace=True）；p可以指定概率分布
+np.random.shuffle(),原地打乱数组顺序,np.random.shuffle(arr),"arr = np.arange(10)
+np.random.shuffle(arr)",不返回值；对原数组进行修改；只打乱第一维
+np.random.permutation(),返回打乱后的数组副本（非原地）,np.random.permutation(arr),np.random.permutation(np.arange(5)),与 shuffle 不同，它不会修改原数组，返回新数组
+np.random.beta(),生成 beta 分布样本,"np.random.beta(a, b, size)","np.random.beta(0.5, 0.5, 1000)","a, b 是形状参数；常用于概率建模"
+np.random.binomial(),生成二项分布样本（n次试验k次成功）,"np.random.binomial(n, p, size)","np.random.binomial(10, 0.5, 1000)",用于模拟“重复伯努利实验”；结果为整数
+np.random.exponential(),生成指数分布样本,"np.random.exponential(scale=1.0, size=None)","np.random.exponential(2.0, 1000)",常用于模拟等待时间等场景

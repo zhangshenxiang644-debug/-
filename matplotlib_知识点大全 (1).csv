@@ -1,0 +1,21 @@
+命令/方法,说明
+plt.plot(),绘制折线图，x 为横坐标，y 为纵坐标
+plt.xlabel(),设置 x 轴标签
+plt.ylabel(),设置 y 轴标签
+plt.title(),设置图像标题
+plt.legend(),显示图例，用于标注不同线条
+plt.grid(True),显示网格线，增强可读性
+plt.style.use(),"设置图形整体风格，如 'ggplot', 'seaborn'"
+matplotlib.rcParams['font.sans-serif'],设置中文显示字体，防止乱码
+plt.annotate(),为某点添加注释及箭头
+plt.text(),在图中任意位置添加文字说明
+plt.savefig(),保存图像文件，支持设置 dpi 和 bbox_inches
+plt.subplot(),"快速创建多个子图：subplot(行, 列, 编号)"
+plt.subplots(),创建子图并返回 fig 和 axs 对象，推荐用法
+plt.xlim() / plt.ylim(),设置坐标轴范围
+plt.xticks() / plt.yticks(),设置坐标轴刻度值
+%matplotlib inline,Jupyter 中内嵌显示图像
+%matplotlib notebook,Jupyter 中支持交互式图像
+plt.ion(),开启交互模式，动态更新图形
+plt.pause(),配合交互模式实现动画暂停/更新
+figsize / dpi,控制图像大小与清晰度（分辨率）
